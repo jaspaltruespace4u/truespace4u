@@ -3,123 +3,179 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TrueSpace4U — Coming Soon</title>
-  <meta name="description" content="TrueSpace4U is coming soon. A true space, made for you.">
-  <meta property="og:title" content="TrueSpace4U — Coming Soon">
-  <meta property="og:description" content="A true space, made for you. Launching soon.">
+  <title>TrueSpace4U — Home Interiors, Coming Soon</title>
+  <meta name="description" content="TrueSpace4U — home interiors designed around you. Launching soon.">
+  <meta property="og:title" content="TrueSpace4U — Home Interiors, Coming Soon">
+  <meta property="og:description" content="Beautiful homes, designed around you. Launching soon.">
   <meta property="og:url" content="https://truespace4u.com">
-  <meta name="theme-color" content="#0d0f14">
+  <meta name="theme-color" content="#faf6f0">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #0d0f14;
-      --ink: #f3efe7;
-      --muted: #9a978f;
-      --accent: #e8b86a;
-      --line: rgba(243, 239, 231, 0.12);
+      --bg: #faf6f0;
+      --ink: #2b2520;
+      --muted: #7a6f65;
+      --terracotta: #c7663f;
+      --sage: #7d8e6f;
+      --sand: #efe5d8;
+      --line: rgba(43, 37, 32, 0.1);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body { height: 100%; }
+    html, body { min-height: 100%; }
     body {
       background: var(--bg);
       color: var(--ink);
-      font-family: "Inter", system-ui, -apple-system, sans-serif;
-      overflow: hidden;
+      font-family: "Manrope", system-ui, -apple-system, sans-serif;
       -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
 
-    /* Soft glow behind everything */
-    .glow {
-      position: fixed; inset: 0; pointer-events: none;
-      background:
-        radial-gradient(60vmax 60vmax at 75% 30%, rgba(232, 184, 106, 0.10), transparent 60%),
-        radial-gradient(50vmax 50vmax at 15% 85%, rgba(120, 140, 200, 0.08), transparent 60%);
-    }
-
-    /* Orbits */
-    .orbits {
-      position: fixed; top: 50%; left: 50%;
-      width: 140vmin; height: 140vmin;
-      transform: translate(-50%, -50%);
-      pointer-events: none;
-    }
-    .orbit {
-      position: absolute; inset: 0; margin: auto;
-      border: 1px solid var(--line);
-      border-radius: 50%;
-      animation: spin linear infinite;
-    }
-    .orbit::after {
-      content: ""; position: absolute;
-      top: -4px; left: 50%;
-      width: 7px; height: 7px; margin-left: -3.5px;
-      border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 16px 3px rgba(232, 184, 106, 0.55);
-    }
-    .o1 { width: 46%; height: 46%; animation-duration: 28s; }
-    .o2 { width: 70%; height: 70%; animation-duration: 46s; animation-direction: reverse; }
-    .o2::after { background: var(--ink); box-shadow: 0 0 12px 2px rgba(243, 239, 231, 0.4); width: 5px; height: 5px; margin-left: -2.5px; top: -3px; }
-    .o3 { width: 96%; height: 96%; animation-duration: 70s; }
-    .o3::after { opacity: 0.6; }
-    @keyframes spin { to { transform: rotate(360deg); } }
-
-    /* Layout */
     .page {
-      position: relative; z-index: 1;
-      min-height: 100%;
+      min-height: 100vh;
       display: grid;
-      grid-template-rows: auto 1fr auto;
-      padding: clamp(20px, 4vw, 44px);
+      grid-template-rows: auto 1fr auto auto;
     }
-    header, footer {
-      display: flex; justify-content: space-between; align-items: center;
-      font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase;
-      color: var(--muted);
-    }
-    .brand { color: var(--ink); font-weight: 500; letter-spacing: 0.14em; }
-    .brand span { color: var(--accent); }
 
-    main {
-      display: flex; flex-direction: column;
-      align-items: center; justify-content: center;
-      text-align: center; gap: 28px;
+    /* Header */
+    header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 22px clamp(20px, 5vw, 64px);
     }
-    .eyebrow {
-      display: inline-flex; align-items: center; gap: 10px;
-      font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase;
-      color: var(--accent);
-      padding: 8px 16px;
-      border: 1px solid rgba(232, 184, 106, 0.3);
-      border-radius: 999px;
-      opacity: 0; animation: rise 1s 0.1s ease forwards;
+    .logo {
+      display: flex; align-items: center; gap: 10px;
+      font-weight: 600; font-size: 19px; letter-spacing: -0.01em;
     }
-    .eyebrow i {
-      width: 6px; height: 6px; border-radius: 50%;
-      background: var(--accent);
+    .logo-mark {
+      width: 34px; height: 34px; border-radius: 10px;
+      background: var(--terracotta);
+      display: grid; place-items: center;
+    }
+    .logo span { color: var(--terracotta); }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 13px; font-weight: 500;
+      padding: 8px 14px; border-radius: 999px;
+      background: #fff; border: 1px solid var(--line);
+    }
+    .pill i {
+      width: 7px; height: 7px; border-radius: 50%; background: var(--sage);
       animation: pulse 2s ease-in-out infinite;
     }
-    @keyframes pulse { 50% { opacity: 0.25; } }
+    @keyframes pulse { 50% { opacity: 0.3; } }
 
-    h1 {
-      font-family: "Fraunces", Georgia, serif;
-      font-weight: 300;
-      font-size: clamp(44px, 9vw, 120px);
-      line-height: 0.98;
-      letter-spacing: -0.02em;
-      opacity: 0; animation: rise 1.1s 0.25s ease forwards;
+    /* Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      align-items: center;
+      gap: clamp(28px, 5vw, 72px);
+      padding: clamp(12px, 3vw, 32px) clamp(20px, 5vw, 64px) clamp(32px, 5vw, 56px);
+      max-width: 1320px; width: 100%; margin: 0 auto;
     }
-    h1 em { font-style: italic; color: var(--accent); }
-
+    .eyebrow {
+      font-size: 13px; font-weight: 600; letter-spacing: 0.16em;
+      text-transform: uppercase; color: var(--terracotta);
+      margin-bottom: 18px;
+      opacity: 0; animation: rise 0.9s 0.1s ease forwards;
+    }
+    h1 {
+      font-family: "Playfair Display", Georgia, serif;
+      font-weight: 500;
+      font-size: clamp(40px, 5.2vw, 72px);
+      line-height: 1.04;
+      letter-spacing: -0.02em;
+      opacity: 0; animation: rise 0.9s 0.2s ease forwards;
+    }
+    h1 em { font-style: italic; color: var(--terracotta); }
     .lede {
-      max-width: 34ch;
-      font-size: clamp(16px, 1.6vw, 19px);
-      line-height: 1.6;
+      margin-top: 22px; max-width: 46ch;
+      font-size: clamp(16px, 1.3vw, 18px); line-height: 1.7;
       color: var(--muted);
-      opacity: 0; animation: rise 1.1s 0.45s ease forwards;
+      opacity: 0; animation: rise 0.9s 0.35s ease forwards;
+    }
+
+    .swatches {
+      display: flex; align-items: center; gap: 16px;
+      margin-top: 34px;
+      opacity: 0; animation: rise 0.9s 0.5s ease forwards;
+    }
+    .swatch-row { display: flex; }
+    .swatch-row span {
+      width: 38px; height: 38px; border-radius: 50%;
+      border: 3px solid var(--bg);
+      margin-left: -10px;
+      box-shadow: 0 2px 6px rgba(43, 37, 32, 0.12);
+    }
+    .swatch-row span:first-child { margin-left: 0; }
+    .swatches p { font-size: 14px; color: var(--muted); line-height: 1.45; }
+    .swatches strong { color: var(--ink); font-weight: 600; }
+
+    .launch {
+      display: inline-flex; align-items: center; gap: 12px;
+      margin-top: 36px; padding: 16px 22px;
+      background: var(--ink); color: var(--bg);
+      border-radius: 14px;
+      font-size: 15px; font-weight: 500;
+      opacity: 0; animation: rise 0.9s 0.65s ease forwards;
+    }
+    .launch b { font-weight: 600; color: #f3c9a8; }
+
+    /* Illustration */
+    .scene {
+      position: relative;
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 30px 60px -30px rgba(80, 50, 30, 0.35);
+      opacity: 0; animation: rise 1.1s 0.3s ease forwards;
+    }
+    .scene svg { display: block; width: 100%; height: auto; }
+    .badge {
+      position: absolute; left: 20px; top: 20px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(6px);
+      border-radius: 14px; padding: 12px 16px;
+      font-size: 13px; line-height: 1.4;
+      box-shadow: 0 8px 24px rgba(43, 37, 32, 0.12);
+    }
+    .badge strong { display: block; font-size: 14px; }
+    .badge span { color: var(--muted); }
+
+    .glow { animation: glow 4s ease-in-out infinite; }
+    @keyframes glow { 50% { opacity: 0.55; } }
+    .leaves { transform-origin: 472px 402px; animation: sway 6s ease-in-out infinite; }
+    @keyframes sway { 50% { transform: rotate(2.5deg); } }
+
+    /* Services strip */
+    .strip {
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background: #fff;
+      overflow: hidden;
+      padding: 18px 0;
+    }
+    .track {
+      display: flex; gap: 48px; width: max-content;
+      animation: scroll 36s linear infinite;
+    }
+    .track span {
+      display: inline-flex; align-items: center; gap: 48px;
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: clamp(18px, 1.8vw, 24px);
+      white-space: nowrap;
+    }
+    .track span::after {
+      content: ""; width: 8px; height: 8px; border-radius: 50%;
+      background: var(--terracotta);
+    }
+    @keyframes scroll { to { transform: translateX(-50%); } }
+
+    footer {
+      display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      padding: 20px clamp(20px, 5vw, 64px);
+      font-size: 13px; color: var(--muted);
     }
 
     @keyframes rise {
@@ -127,39 +183,143 @@
       to { opacity: 1; transform: none; }
     }
 
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation: none !important; opacity: 1 !important; transform: none; }
-      .orbits { transform: translate(-50%, -50%); }
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; }
+      .scene { order: -1; max-width: 560px; }
     }
     @media (max-width: 520px) {
-      header .tag, footer .domain { display: none; }
-      header, footer { justify-content: center; }
+      .pill { display: none; }
+      .badge { display: none; }
+      .launch { display: flex; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; opacity: 1 !important; }
     }
   </style>
 </head>
 <body>
-  <div class="glow" aria-hidden="true"></div>
-  <div class="orbits" aria-hidden="true">
-    <div class="orbit o1"></div>
-    <div class="orbit o2"></div>
-    <div class="orbit o3"></div>
-  </div>
-
   <div class="page">
     <header>
-      <div class="brand">TrueSpace<span>4U</span></div>
-      <div class="tag">Under construction</div>
+      <div class="logo">
+        <div class="logo-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-8.5Z" fill="#fff"/></svg>
+        </div>
+        <div>TrueSpace<span>4U</span></div>
+      </div>
+      <div class="pill"><i></i> Launching soon</div>
     </header>
 
-    <main>
-      <div class="eyebrow"><i></i> Coming soon</div>
-      <h1>A true space,<br><em>made for you.</em></h1>
-      <p class="lede">We're building something new. It will be here soon — thanks for stopping by early.</p>
-    </main>
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Home interiors, reimagined</p>
+        <h1>Beautiful homes,<br><em>designed around you.</em></h1>
+        <p class="lede">From cosy living rooms to smart modular kitchens, we're crafting a simpler way to design the home you've always pictured. Our doors open soon.</p>
+
+        <div class="swatches">
+          <div class="swatch-row" aria-hidden="true">
+            <span style="background:#b98a5e"></span>
+            <span style="background:#7d8e6f"></span>
+            <span style="background:#c7663f"></span>
+            <span style="background:#e7d8c3"></span>
+            <span style="background:#3b3430"></span>
+          </div>
+          <p><strong>Curating materials, colours &amp; craft</strong><br>for every corner of your home.</p>
+        </div>
+
+        <div class="launch">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 7v5l3 2m6-2a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" stroke="#f3c9a8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Something beautiful is <b>coming soon</b></span>
+        </div>
+      </div>
+
+      <div class="scene">
+        <svg viewBox="0 0 520 520" role="img" aria-label="Illustration of a warm, modern living room with a sofa, floor lamp, plant and arched window">
+          <defs>
+            <radialGradient id="lampGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#ffd99a" stop-opacity="0.9"/>
+              <stop offset="100%" stop-color="#ffd99a" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#cfe3e6"/>
+              <stop offset="100%" stop-color="#f4e7d2"/>
+            </linearGradient>
+          </defs>
+
+          <!-- Wall & floor -->
+          <rect width="520" height="520" fill="#efe5d8"/>
+          <rect y="400" width="520" height="120" fill="#dcc6a6"/>
+          <rect y="396" width="520" height="6" fill="#cdb48f"/>
+
+          <!-- Arched window -->
+          <path d="M310 270V150a65 65 0 0 1 130 0v120Z" fill="url(#sky)" stroke="#fffaf3" stroke-width="9"/>
+          <line x1="375" y1="85" x2="375" y2="270" stroke="#fffaf3" stroke-width="6"/>
+          <line x1="310" y1="190" x2="440" y2="190" stroke="#fffaf3" stroke-width="6"/>
+          <circle cx="405" cy="135" r="14" fill="#fbe3b8"/>
+          <!-- Sunbeam on floor -->
+          <polygon points="300,402 450,402 500,520 330,520" fill="#fff6e6" opacity="0.45"/>
+
+          <!-- Wall art -->
+          <rect x="135" y="120" width="120" height="96" rx="4" fill="#fffaf3" stroke="#c9b79f" stroke-width="6"/>
+          <circle cx="175" cy="165" r="22" fill="#c7663f"/>
+          <path d="M150 205c25-30 55-38 95-30" stroke="#7d8e6f" stroke-width="10" fill="none" stroke-linecap="round"/>
+
+          <!-- Floor lamp -->
+          <circle class="glow" cx="62" cy="250" r="80" fill="url(#lampGlow)"/>
+          <line x1="62" y1="232" x2="62" y2="452" stroke="#3b3430" stroke-width="4"/>
+          <ellipse cx="62" cy="455" rx="22" ry="5" fill="#3b3430"/>
+          <path d="M36 236h52l-11-40H47Z" fill="#f3d9a4"/>
+
+          <!-- Rug -->
+          <ellipse cx="262" cy="462" rx="200" ry="30" fill="#f2e6d4"/>
+          <ellipse cx="262" cy="462" rx="178" ry="22" fill="none" stroke="#c7663f" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="6 6"/>
+
+          <!-- Sofa -->
+          <rect x="135" y="285" width="250" height="72" rx="18" fill="#8a9a7b"/>
+          <rect x="122" y="336" width="276" height="42" rx="12" fill="#7d8e6f"/>
+          <rect x="102" y="315" width="44" height="70" rx="16" fill="#8a9a7b"/>
+          <rect x="374" y="315" width="44" height="70" rx="16" fill="#8a9a7b"/>
+          <rect x="160" y="300" width="58" height="44" rx="10" fill="#e7b07a" transform="rotate(-6 189 322)"/>
+          <rect x="300" y="300" width="58" height="44" rx="10" fill="#c7663f" transform="rotate(6 329 322)"/>
+          <rect x="118" y="384" width="7" height="16" rx="2" fill="#6b4f3a"/>
+          <rect x="395" y="384" width="7" height="16" rx="2" fill="#6b4f3a"/>
+
+          <!-- Coffee table -->
+          <line x1="222" y1="430" x2="216" y2="462" stroke="#8c6444" stroke-width="5" stroke-linecap="round"/>
+          <line x1="302" y1="430" x2="308" y2="462" stroke="#8c6444" stroke-width="5" stroke-linecap="round"/>
+          <ellipse cx="262" cy="428" rx="72" ry="13" fill="#b98a5e"/>
+          <rect x="248" y="398" width="16" height="26" rx="6" fill="#fffaf3"/>
+          <path d="M256 400c-6-14-2-24 4-30M256 400c4-12 12-18 18-20" stroke="#7d8e6f" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <rect x="280" y="414" width="26" height="8" rx="2" fill="#3b3430"/>
+          <rect x="283" y="408" width="20" height="6" rx="2" fill="#c7663f"/>
+
+          <!-- Plant -->
+          <g class="leaves">
+            <ellipse cx="458" cy="355" rx="12" ry="36" fill="#6f8a5c" transform="rotate(-25 458 355)"/>
+            <ellipse cx="486" cy="350" rx="12" ry="38" fill="#7d9a68" transform="rotate(22 486 350)"/>
+            <ellipse cx="472" cy="338" rx="11" ry="42" fill="#5f7a4f"/>
+            <ellipse cx="447" cy="380" rx="10" ry="26" fill="#7d9a68" transform="rotate(-55 447 380)"/>
+            <ellipse cx="497" cy="378" rx="10" ry="26" fill="#6f8a5c" transform="rotate(55 497 378)"/>
+          </g>
+          <path d="M448 400h48l-6 56h-36Z" fill="#c7663f"/>
+          <rect x="444" y="396" width="56" height="10" rx="3" fill="#b5582f"/>
+        </svg>
+        <div class="badge">
+          <strong>Your dream home</strong>
+          <span>is on the drawing board</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="strip" aria-label="Interior services">
+      <div class="track">
+        <span>Living rooms</span><span>Modular kitchens</span><span>Bedrooms</span><span>Wardrobes</span><span>Home offices</span><span>Kids' rooms</span><span>Full-home interiors</span>
+        <span aria-hidden="true">Living rooms</span><span aria-hidden="true">Modular kitchens</span><span aria-hidden="true">Bedrooms</span><span aria-hidden="true">Wardrobes</span><span aria-hidden="true">Home offices</span><span aria-hidden="true">Kids' rooms</span><span aria-hidden="true">Full-home interiors</span>
+      </div>
+    </div>
 
     <footer>
-      <div>&copy; <span id="year">2026</span> TrueSpace4U</div>
-      <div class="domain">truespace4u.com</div>
+      <div>&copy; <span id="year">2026</span> TrueSpace4U. All rights reserved.</div>
+      <div>truespace4u.com</div>
     </footer>
   </div>
 
