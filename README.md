@@ -10,10 +10,6 @@ Coming-soon page for **TrueSpace4U** — plain HTML/CSS, no build step.
 | `favicon.svg` | Browser tab icon |
 | `CNAME` | Tells GitHub Pages to serve the site at `truespace4u.com` |
 
-## Before going live
-
-- The **Get in touch** button links to `hello@truespace4u.com`. Change it in `index.html` if you use a different address.
-
 ## Host it free on GitHub Pages
 
 1. Push this repo to GitHub.
